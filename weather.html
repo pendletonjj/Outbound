@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Weather</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/weather.css">
+</head>
+<body>
+  <div class="app">
+
+    <header class="top-bar">
+      <button type="button" onclick="history.back()">&#8592; Back</button>
+      <h1>Weather</h1>
+      <a href="index.html">&#8962; Home</a>
+    </header>
+
+    <main class="content">
+      <section class="weather">
+        <div class="day-bar">
+          <button type="button" id="prev-day" aria-label="Previous day" disabled>&#9664;&#65038;</button>
+          <h2 id="day-label">--</h2>
+          <button type="button" id="next-day" aria-label="Next day" disabled>&#9654;&#65038;</button>
+        </div>
+
+        <div class="summary">
+          <div class="now">
+            <p class="small" id="now-label">Now</p>
+            <p id="icon" aria-hidden="true"></p>
+            <p id="temperature">--&deg;F</p>
+            <p id="conditions">Loading...</p>
+            <p id="high-low">H --&deg; &nbsp; L --&deg;</p>
+          </div>
+          <div class="sun">
+            <div><p class="small">Sunrise</p><p id="sunrise">--</p></div>
+            <div><p class="small">Sunset</p><p id="sunset">--</p></div>
+          </div>
+        </div>
+
+        <div class="toggle">
+          <button type="button" id="hourly-button" aria-pressed="true">Hourly</button>
+          <button type="button" id="daily-button" aria-pressed="false">Daily</button>
+        </div>
+        <p id="daily-heading" hidden>Daily</p>
+        <div id="strip" tabindex="0"></div>
+
+        <img id="radar" src="images/radar.jpg" width="100%" style="margin-top: 40px" alt="Sample radar picture, not live data">
+
+        <p class="credit">Weather data by <a href="https://open-meteo.com/">Open-Meteo.com</a></p>
+      </section>
+    </main>
+
+    <nav class="bottom-nav">
+      <a href="weather.html"><span>&#9728;&#65038;</span>Weather</a>
+      <a href="maps.html"><span>&#8982;</span>Maps</a>
+      <a href="schedule.html"><span>&#9638;</span>Schedule</a>
+      <a href="notes.html"><span>&#9998;&#65038;</span>Lists</a>
+      <a href="social.html"><span>&#9786;&#65038;</span>People</a>
+    </nav>
+
+  </div>
+  <script src="js/weather.js"></script>
+</body>
+</html>

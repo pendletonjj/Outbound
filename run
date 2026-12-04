@@ -1,0 +1,2 @@
+sudo /opt/lampp/lampp startapache
+http://localhost/planning-app/index.html

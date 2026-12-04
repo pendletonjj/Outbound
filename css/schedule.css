@@ -1,0 +1,210 @@
+.content.schedule-page {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.day-bar,
+.tools,
+.actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.day-bar {
+  color: #007E69;
+}
+
+.tools {
+  margin: 12px 0;
+}
+
+.schedule-page button {
+  min-width: 44px;
+  min-height: 40px;
+  padding: 6px 12px;
+  border: 1px solid #007E69;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #007E69;
+  font: inherit;
+  cursor: pointer;
+}
+
+.schedule-page #add-button,
+.schedule-page button[type="submit"] {
+  background: #007E69;
+  color: #ffffff;
+}
+
+#add-button {
+  font-size: 24px;
+}
+
+/* The day: 24 hours, 60px each, so 1px = 1 minute */
+#scroller {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+#timeline {
+  position: relative;
+  height: 1440px;
+  margin-top: 8px;
+}
+
+.hour {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 60px;
+  border-top: 1px solid #dddddd;
+  padding-left: 2px;
+  text-align: left;
+  font-size: 12px;
+  color: #666666;
+}
+
+/* Events use everything right of the time column */
+#events {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 56px;
+  right: 0;
+}
+
+.event {
+  position: absolute;
+  overflow: hidden;
+  border: 1px solid #ffffff;
+  border-radius: 8px;
+  background: #007E69;
+}
+
+.event button {
+  position: absolute;
+  min-height: 0;
+  border: none;
+  background: none;
+  color: #ffffff;
+}
+
+.schedule-page .event .open {
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 100%;
+  padding: 4px 26px 2px 6px;
+  text-align: left;
+  font-size: 13px;
+  line-height: 1.3;
+  color: #ffffff;
+}
+
+.schedule-page .event .remove {
+  top: 0;
+  right: 0;
+  min-width: 26px;
+  padding: 3px 6px;
+  color: #ffffff;
+}
+
+dialog {
+  width: min(340px, 92vw);
+  margin: auto;
+  padding: 16px;
+  border: 2px solid #007E69;
+  border-radius: 12px;
+}
+
+dialog::backdrop {
+  background: rgba(0, 0, 0, 0.4);
+}
+
+#event-form label {
+  display: block;
+  margin-top: 12px;
+}
+
+#event-form input {
+  display: block;
+  width: 100%;
+  margin-top: 4px;
+  padding: 8px;
+  font-size: 16px;
+}
+
+#error {
+  min-height: 20px;
+  margin: 8px 0;
+  color: #b00020;
+}
+
+#month-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 2px;
+  margin: 12px 0;
+  text-align: center;
+}
+
+.schedule-page #month-grid button {
+  min-width: 0;
+  padding: 0;
+  border-color: transparent;
+}
+
+.schedule-page #month-grid button.is-today {
+  border-color: #007E69;
+  font-weight: bold;
+}
+
+.schedule-page #month-grid button.selected {
+  background: #007E69;
+  color: #ffffff;
+}
+
+.event.short span {
+  display: none;
+}
+
+.event strong {
+  max-width: 100%;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* Color choices in the event form */
+#colors {
+  margin-top: 12px;
+  border: none;
+}
+
+#colors div {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 8px;
+}
+
+#event-form #colors input {
+  appearance: none;
+  width: 30px;
+  height: 30px;
+  margin: 0;
+  padding: 0;
+  border: 3px solid #ffffff;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+/* Ring around the chosen color */
+#event-form #colors input:checked {
+  box-shadow: 0 0 0 3px #000000;
+}

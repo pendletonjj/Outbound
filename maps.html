@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Maps</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/maps.css">
+</head>
+<body>
+  <div class="app">
+
+    <header class="top-bar">
+      <button type="button" onclick="history.back()">&#8592; Back</button>
+      <h1>Maps</h1>
+      <a href="index.html">&#8962; Home</a>
+    </header>
+
+    <main class="content map-page">
+      <div id="map"></div>
+
+      <section class="routes">
+        <p id="status" role="status"></p>
+        <h2>Saved routes</h2>
+        <ul id="route-list"></ul>
+        <button type="button" id="add-button" aria-label="Add route">+</button>
+
+        <div class="planner" hidden>
+          <form class="search" data-point="start">
+            <input type="search" placeholder="Start (search or tap the map)" aria-label="Start">
+            <button type="submit">Search</button>
+          </form>
+          <form class="search" data-point="end">
+            <input type="search" placeholder="Destination" aria-label="Destination">
+            <button type="submit">Search</button>
+          </form>
+          <ul id="results"></ul>
+          <div class="buttons">
+            <button type="button" id="save-button" disabled>Save route</button>
+            <button type="button" id="cancel-button">Cancel</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <nav class="bottom-nav">
+      <a href="weather.html"><span>&#9728;&#65038;</span>Weather</a>
+      <a href="maps.html"><span>&#8982;</span>Maps</a>
+      <a href="schedule.html"><span>&#9638;</span>Schedule</a>
+      <a href="notes.html"><span>&#9998;&#65038;</span>Lists</a>
+      <a href="social.html"><span>&#9786;&#65038;</span>People</a>
+    </nav>
+
+  </div>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="js/dialog.js"></script>
+  <script src="js/maps.js"></script>
+</body>
+</html>

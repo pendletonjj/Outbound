@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Schedule</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/schedule.css">
+</head>
+<body>
+  <div class="app">
+
+    <header class="top-bar">
+      <button type="button" onclick="history.back()">&#8592; Back</button>
+      <h1>Schedule</h1>
+      <a href="index.html">&#8962; Home</a>
+    </header>
+
+    <main class="content schedule-page">
+      <div class="day-bar">
+        <button type="button" id="prev-day" aria-label="Previous day">&#9664;&#65038;</button>
+        <h2 id="day-label">Today</h2>
+        <button type="button" id="next-day" aria-label="Next day">&#9654;&#65038;</button>
+      </div>
+
+      <div class="tools">
+        <button type="button" id="calendar-button">&#128197;&#65038; Calendar</button>
+        <button type="button" id="add-button" aria-label="Add event">+</button>
+      </div>
+
+      <div id="scroller">
+        <div id="timeline"></div>
+      </div>
+
+      <dialog id="event-dialog">
+        <form id="event-form">
+          <h3 id="dialog-title">New event</h3>
+          <label>Title <input type="text" id="title" maxlength="60" required autocomplete="off"></label>
+          <label>Date <input type="date" id="date" required></label>
+          <label>Start time <input type="time" id="start" required></label>
+          <label>End time <input type="time" id="end" required></label>
+          <fieldset id="colors">
+            <legend>Color</legend>
+            <div>
+              <input type="radio" name="color" value="#007E69" style="background: #007E69" aria-label="Green">
+              <input type="radio" name="color" value="#1d5fa8" style="background: #1d5fa8" aria-label="Blue">
+              <input type="radio" name="color" value="#6b3fa0" style="background: #6b3fa0" aria-label="Purple">
+              <input type="radio" name="color" value="#a8326e" style="background: #a8326e" aria-label="Pink">
+              <input type="radio" name="color" value="#b3261e" style="background: #b3261e" aria-label="Red">
+              <input type="radio" name="color" value="#a84b00" style="background: #a84b00" aria-label="Orange">
+              <input type="radio" name="color" value="#4a5560" style="background: #4a5560" aria-label="Gray">
+            </div>
+          </fieldset>
+          <p id="error" role="alert"></p>
+          <div class="actions">
+            <button type="button" id="cancel">Cancel</button>
+            <button type="submit">Save</button>
+          </div>
+        </form>
+      </dialog>
+
+      <dialog id="calendar-dialog">
+        <div class="day-bar">
+          <button type="button" id="prev-month" aria-label="Previous month">&#9664;&#65038;</button>
+          <h3 id="month-label"></h3>
+          <button type="button" id="next-month" aria-label="Next month">&#9654;&#65038;</button>
+        </div>
+        <div id="month-grid"></div>
+        <div class="actions">
+          <button type="button" id="close-calendar">Close</button>
+        </div>
+      </dialog>
+    </main>
+
+    <nav class="bottom-nav">
+      <a href="weather.html"><span>&#9728;&#65038;</span>Weather</a>
+      <a href="maps.html"><span>&#8982;</span>Maps</a>
+      <a href="schedule.html"><span>&#9638;</span>Schedule</a>
+      <a href="notes.html"><span>&#9998;&#65038;</span>Lists</a>
+      <a href="social.html"><span>&#9786;&#65038;</span>People</a>
+    </nav>
+
+  </div>
+  <script src="js/dialog.js"></script>
+  <script src="js/schedule.js"></script>
+</body>
+</html>

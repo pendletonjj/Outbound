@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lists</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/notes.css">
+</head>
+<body>
+  <div class="app">
+
+    <header class="top-bar">
+      <button type="button" onclick="history.back()">&#8592; Back</button>
+      <h1>Lists</h1>
+      <a href="index.html">&#8962; Home</a>
+    </header>
+
+    <main class="content">
+      <h2 id="list-title" hidden></h2>
+      <label id="checklist-toggle" hidden>
+        <input type="checkbox" id="checklist-switch"> Check list
+      </label>
+
+      <ul id="note-list"></ul>
+
+      <button type="button" id="add-button" aria-label="Add item">+</button>
+
+      <form id="add-form" hidden>
+        <input type="text" id="item-input" placeholder="Name" aria-label="Name" maxlength="60" autocomplete="off">
+        <button type="submit">Add</button>
+      </form>
+    </main>
+
+    <nav class="bottom-nav">
+      <a href="weather.html"><span>&#9728;&#65038;</span>Weather</a>
+      <a href="maps.html"><span>&#8982;</span>Maps</a>
+      <a href="schedule.html"><span>&#9638;</span>Schedule</a>
+      <a href="notes.html"><span>&#9998;&#65038;</span>Lists</a>
+      <a href="social.html"><span>&#9786;&#65038;</span>People</a>
+    </nav>
+
+  </div>
+  <script src="js/dialog.js"></script>
+  <script src="js/notes.js"></script>
+</body>
+</html>

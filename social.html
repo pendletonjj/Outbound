@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>People</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/social.css">
+</head>
+<body>
+  <div class="app">
+
+    <header class="top-bar">
+      <button type="button" onclick="history.back()">&#8592; Back</button>
+      <h1>People</h1>
+      <a href="index.html">&#8962; Home</a>
+    </header>
+
+    <main class="content">
+      <div class="column-label">Going</div>
+      <ul id="name-list"></ul>
+
+      <button type="button" id="add-button" aria-label="Add name">+</button>
+
+      <form id="add-form" hidden>
+        <input type="text" id="name-input" placeholder="Name" aria-label="Name" maxlength="40" autocomplete="off">
+        <button type="submit">Add</button>
+      </form>
+    </main>
+
+    <nav class="bottom-nav">
+      <a href="weather.html"><span>&#9728;&#65038;</span>Weather</a>
+      <a href="maps.html"><span>&#8982;</span>Maps</a>
+      <a href="schedule.html"><span>&#9638;</span>Schedule</a>
+      <a href="notes.html"><span>&#9998;&#65038;</span>Lists</a>
+      <a href="social.html"><span>&#9786;&#65038;</span>People</a>
+    </nav>
+
+  </div>
+  <script src="js/dialog.js"></script>
+  <script src="js/social.js"></script>
+</body>
+</html>

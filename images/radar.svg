@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 280" font-family="Arial, sans-serif">
+  <rect width="400" height="280" fill="#e6ece8"/>
+  <g fill="#4caf50" opacity="0.65">
+    <ellipse cx="115" cy="105" rx="85" ry="48" transform="rotate(-20 115 105)"/>
+    <ellipse cx="285" cy="190" rx="60" ry="35" transform="rotate(15 285 190)"/>
+  </g>
+  <g fill="#fdd835" opacity="0.8">
+    <ellipse cx="105" cy="103" rx="45" ry="23" transform="rotate(-20 105 103)"/>
+    <ellipse cx="292" cy="192" rx="24" ry="13"/>
+  </g>
+  <ellipse cx="95" cy="104" rx="17" ry="9" fill="#fb8c00"/>
+  <g fill="none" stroke="#007E69" opacity="0.45">
+    <circle cx="200" cy="140" r="45"/>
+    <circle cx="200" cy="140" r="90"/>
+    <circle cx="200" cy="140" r="130"/>
+    <path d="M200 10V270M70 140H330"/>
+  </g>
+  <circle cx="200" cy="140" r="5" fill="#222222"/>
+  <text x="209" y="135" font-size="14" fill="#222222">Bozeman</text>
+  <rect y="252" width="400" height="28" fill="#222222"/>
+  <text x="200" y="271" font-size="14" fill="#ffffff" text-anchor="middle">SAMPLE RADAR - NOT LIVE DATA</text>
+</svg>

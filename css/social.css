@@ -1,0 +1,97 @@
+#name-list {
+  list-style: none;
+}
+
+#name-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid #dddddd;
+}
+
+#name-list li > span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+#name-list select {
+  flex-shrink: 0;
+  width: 70px;
+  padding: 6px;
+  font-size: 20px;
+  border: 1px solid #007E69;
+  border-radius: 8px;
+  background: #ffffff;
+  cursor: pointer;
+}
+
+/* Heading sits over the drop-downs, leaving room for the X column */
+.column-label {
+  width: 70px;
+  margin: 0 44px 0 auto;
+  text-align: center;
+  font-weight: bold;
+  color: #007E69;
+}
+
+#name-list li > span {
+  flex: 1;
+}
+
+.remove-button {
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  border: none;
+  background: none;
+  color: #666666;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+#add-button,
+#add-form button {
+  border: none;
+  border-radius: 8px;
+  background: #007E69;
+  color: #ffffff;
+  font: inherit;
+  cursor: pointer;
+}
+
+#add-button {
+  display: block;
+  width: 100%;
+  margin-top: 12px;
+  padding: 8px;
+  font-size: 24px;
+}
+
+#add-form {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+#add-form[hidden],
+#add-button[hidden] {
+  display: none;
+}
+
+#name-input {
+  flex: 1;
+  min-width: 0;
+  padding: 10px;
+  font-size: 16px;
+}
+
+#add-form button {
+  padding: 0 16px;
+}
+
+/* No "Going" heading until there is at least one name */
+.column-label:has(+ #name-list:empty) {
+  display: none;
+}
