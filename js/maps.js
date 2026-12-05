@@ -68,6 +68,7 @@ async function update() {
 // Search runs only when you press Enter or Search
 async function search(which, text) {
   say('Searching...');
+  document.querySelector(`[data-point="${which}"]`).after($('results')); // under that box
   $('results').replaceChildren();
   try {
     const params = new URLSearchParams({

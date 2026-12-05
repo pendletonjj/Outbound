@@ -101,3 +101,11 @@
   color: inherit;
   font-weight: normal;
 }
+
+/* Plain items inside a list */
+#note-list li > span {
+  flex: 1;
+  min-width: 0;
+  padding: 14px 0;
+  overflow-wrap: anywhere;
+}

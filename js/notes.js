@@ -1,4 +1,4 @@
-// Everything is the same kind of item: a name plus its own list of items
+// Two levels: the main list of lists, and the plain items inside each list
 const STORAGE_KEY = 'planner-notes';
 
 const $ = (id) => document.getElementById(id);
@@ -12,43 +12,8 @@ function save() {
   localStorage.setItem(STORAGE_KEY, JSON.stringify(root));
 }
 
-// Look through every level for the item with this id
-function find(item, id) {
-  if (item.id === id) return item;
-  for (const child of item.items) {
-    const match = find(child, id);
-    if (match) return match;
-  }
-  return null;
-}
-
-// How many items are inside, counting all levels
-function countInside(item) {
-  return item.items.reduce((total, child) => total + 1 + countInside(child), 0);
-}
-
-// The chain of items leading to this one, like a folder path
-function pathTo(item, target) {
-  if (item === target) return [item];
-  for (const child of item.items) {
-    const rest = pathTo(child, target);
-    if (rest) return [item, ...rest];
-  }
-  return null;
-}
-
-// Title such as: Packing > Camping gear > Clothing
-function showTitle() {
-  const path = pathTo(root, current).slice(1); // leave out the main list
-  const parts = path.flatMap((item, i) => {
-    const last = i === path.length - 1;
-    const part = document.createElement(last ? 'span' : 'a');
-    part.textContent = item.name;
-    if (!last) part.href = '#' + item.id; // tap to jump back up
-    return i ? [' > ', part] : [part];
-  });
-  $('list-title').replaceChildren(...parts);
-}
+// How many items are inside a list
+const countInside = (item) => item.items.length;
 
 function closeForm() {
   $('add-form').reset();
@@ -57,7 +22,7 @@ function closeForm() {
 }
 
 function render() {
-  showTitle();
+  $('list-title').textContent = current.name;
   $('list-title').hidden = current === root; // no title on the main list
   $('checklist-toggle').hidden = current === root;
   $('checklist-switch').checked = current.checklist;
@@ -67,13 +32,17 @@ function render() {
 function row(item) {
   const li = document.createElement('li');
 
-  const link = document.createElement('a');
-  link.href = '#' + item.id;
   const name = document.createElement('span');
   name.textContent = item.name;
-  link.append(name);
-  if (item.items.length) link.append('›'); // has something inside
-  li.append(link);
+  if (current === root) {
+    // On the main list, tapping a name opens that list
+    const link = document.createElement('a');
+    link.href = '#' + item.id;
+    link.append(name, '›');
+    li.append(link);
+  } else {
+    li.append(name); // items inside a list are plain
+  }
 
   if (current.checklist) {
     const box = document.createElement('input');
@@ -107,7 +76,7 @@ function row(item) {
 
 // The part after # in the address says which list is open, so Back goes up
 function openFromAddress() {
-  current = find(root, location.hash.slice(1)) || root;
+  current = root.items.find((list) => list.id === location.hash.slice(1)) || root;
   closeForm();
   render();
 }
